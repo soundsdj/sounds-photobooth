@@ -8,18 +8,18 @@
    Chat       ProfitFlo widget 6a23a991e53da97e71ee22c1 ("Master DJ AI")
 
    Events sent:
-     check_date_click   any click on a Check My Date / See the Prices CTA
+     check_date_click   any click on a Check Your Date / See the Prices CTA
      phone_click        any click-to-call
-     generate_lead      the /thanks page loading, i.e. a real booth form submission
-                        (value 600 = the 3-hour package). Meta gets a browser Lead too;
-                        the booth form has no Conversions API step, so it isn't counted twice.
+     generate_lead      the /thanks page loading, i.e. a date checker sent
+                        (value 600 = the 3-hour package). Meta gets a browser Lead too, with
+                        the same event id as Sounds HQ's server event, so it counts once.
 */
 
 window.dataLayer = window.dataLayer || [];
 function gtag(){ dataLayer.push(arguments); }
 gtag('js', new Date());
 
-var SDJ_LINKER = { 'domains': ['photobooth.soundsdjevents.com', 'soundsdjevents.com', 'weddings.soundsdjevents.com', 'corporate.soundsdjevents.com'] };
+var SDJ_LINKER = { 'domains': ['photobooth.soundsdjevents.com', 'soundsdjevents.com', 'weddings.soundsdjevents.com', 'corporate.soundsdjevents.com', 'soundshq.ca'] };
 gtag('config', 'G-7EG50CWDVF', { 'linker': SDJ_LINKER });
 gtag('config', 'AW-972541419', { 'linker': SDJ_LINKER });
 
@@ -82,8 +82,9 @@ document.addEventListener('click', function(e){
   }
 }, true);
 
-/* The booth form redirects here on success, so this page loading IS the lead. */
+/* The date checker redirects here on success, so this page loading IS the lead. */
 if (/^\/thanks(\.html)?\/?$/.test(location.pathname)) {
+  var sdjLeadId = ''; try { sdjLeadId = sessionStorage.getItem('sdj-lead') || ''; } catch (e) {}
   gtag('event', 'generate_lead', { 'page_name': 'photobooth_thanks', 'currency': 'CAD', 'value': 600 });
-  if (window.fbq) fbq('track', 'Lead', { content_name: 'Photo booth inquiry', currency: 'CAD', value: 600 });
+  if (window.fbq) fbq('track', 'Lead', { content_name: 'Photo booth inquiry', currency: 'CAD', value: 600 }, sdjLeadId ? { eventID: sdjLeadId } : {});
 }

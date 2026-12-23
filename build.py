@@ -16,9 +16,6 @@ D = Path(__file__).resolve().parent
 G = D.parent
 HOST = "photobooth.soundsdjevents.com"
 BASE = f"https://{HOST}/"
-FORM_ID = "cAaDQW2JdrfaMKOa3RCq"
-FORM_NAME = "Sounds - Photo Booth Inquiry Form"
-FALLBACK = "https://soundsdjevents.com/contact-us"
 ORG_ID = "https://soundsdjevents.com/#business"
 e = html.escape
 
@@ -135,8 +132,8 @@ FAQS = [("Do I need to book a DJ to get the photo booth?", "No. The photo booth 
         ("Which package should we pick?", "Most parties choose 3 hours. If guests are arriving over a long evening, or it’s a gala or holiday party, up to 5 hours means nobody misses it."),
         ("How do we book?", "Send your date, the occasion and how long you’d like the booth through the form below. You’ll get a confirmation of availability and an agreement to sign online. A 50% booking fee reserves your date.")]
 
-STEPS = [("Share the details", "Your date, the occasion, and how long you’d like the booth."),
-         ("Get a quick reply", "You’ll hear back with availability and pricing for your date."),
+STEPS = [("Pick your date", "You’ll see right away whether it looks open on my calendar."),
+         ("I’ll confirm it", "I check it myself and get back to you within 24 hours."),
          ("Make it yours", "Choose a backdrop and approve the branding for your photos.")]
 
 
@@ -166,12 +163,12 @@ def page():
         f'<article class="package{" featured" if k.get("featured") else ""}" id="{k["slug"]}">'
         + ('<div class="badge">Most popular</div>' if k.get("featured") else "")
         + f'<div class="tag">{e(k["tag"])}</div><h3>{e(k["name"])}</h3><div class="price">{money(k["price"])}</div>'
-        f'<p>{e(k["copy"])}</p><ul>{lis}</ul><a class="button" href="#check">Check My Date</a></article>' for k in PACKAGES)
+        f'<p>{e(k["copy"])}</p><ul>{lis}</ul><a class="button" href="#check">Check Your Date</a></article>' for k in PACKAGES)
     a = ALL_IN
     all_in = (
         f'<article class="package featured all-in" id="{a["slug"]}"><div><div class="badge">Everything included</div>'
         f'<div class="tag">{e(a["tag"])}</div><h3>{e(a["name"])}</h3><div class="price">{money(a["price"])}</div>'
-        f'<p>{e(a["copy"])}</p><a class="button" href="#check">Check My Date</a></div>'
+        f'<p>{e(a["copy"])}</p><a class="button" href="#check">Check Your Date</a></div>'
         f'<ul>{"".join(f"<li>{e(i)}</li>" for i in a["includes"])}</ul></article>')
     groups = "".join(f'<figure><img src="assets/ai/{f}.jpg" width="{w}" height="{round(w * 896 / 1200)}" alt="AI photo booth picture: {e(alt)}" loading="lazy"><figcaption>{e(n)}</figcaption></figure>'
                      for f, n, alt, w in AI_GROUPS)
@@ -203,27 +200,27 @@ def page():
 <style>body{{margin:0}}{css}</style>
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head><body>
-<div class="landing-page"><header class="nav"><div class="wrap nav-inner"><img class="brand-logo" src="assets/logo-white.png" alt="The Sounds DJ Services &amp; Entertainment"><a class="button" href="#check">Check My Date</a></div></header><main>
-<section class="hero"><video class="hero-image" autoplay muted loop playsinline preload="auto" poster="assets/video/confetti-poster.jpg" aria-hidden="true"><source src="assets/video/confetti.mp4" type="video/mp4" media="(min-width: 761px)"></video><div class="wrap"><div class="eyebrow">Photo booth rental · Southern Ontario</div><h1>Every great party<br>deserves great memories.</h1><p>A digital selfie booth your guests will actually use. Step in, strike a pose, and the photos land on their phones before the night’s even over.</p><div class="hero-buttons"><a class="button" href="#check">Check My Date <span aria-hidden="true">↗</span></a><a class="button button-outline" href="#pricing">See the Prices <span aria-hidden="true">↓</span></a></div><div class="hero-foot"><span>From $397</span><span>Photos by text, email &amp; AirDrop</span><span>AI pictures &amp; magazine covers</span></div></div></section>
+<div class="landing-page"><header class="nav"><div class="wrap nav-inner"><img class="brand-logo" src="assets/logo-white.png" alt="The Sounds DJ Services &amp; Entertainment"><a class="button" href="#check">Check Your Date</a></div></header><main>
+<section class="hero"><video class="hero-image" autoplay muted loop playsinline preload="auto" poster="assets/video/confetti-poster.jpg" aria-hidden="true"><source src="assets/video/confetti.mp4" type="video/mp4" media="(min-width: 761px)"></video><div class="wrap"><div class="eyebrow">Photo booth rental · Southern Ontario</div><h1>Every great party<br>deserves great memories.</h1><p>A digital selfie booth your guests will actually use. Step in, strike a pose, and the photos land on their phones before the night’s even over.</p><div class="hero-buttons"><a class="button" href="#check">Check Your Date <span aria-hidden="true">↗</span></a><a class="button button-outline" href="#pricing">See the Prices <span aria-hidden="true">↓</span></a></div><div class="hero-foot"><span>From $397</span><span>Photos by text, email &amp; AirDrop</span><span>AI pictures &amp; magazine covers</span></div></div></section>
 <section class="section"><div class="wrap how"><div class="how-media"><video autoplay muted loop playsinline preload="metadata" poster="assets/video/group-props-poster.jpg" aria-label="Four friends posing with signs at the selfie booth"><source src="assets/video/group-props.mp4" type="video/mp4"></video><img src="assets/share-phone.jpg" alt="A guest saving her booth photo to her phone" loading="lazy"></div><div><div class="eyebrow">How it works</div><h2>Easy to use.<br>Instant to share.</h2>{how}</div></div></section>
-<section class="section ai" id="ai" aria-labelledby="ai-title"><div class="wrap"><div class="ai-top"><div><div class="eyebrow">AI pictures</div><h2 id="ai-title">Walk in as yourself.<br>Leave on the cover.</h2></div><p>Guests take a photo and pick a look, and the booth puts them right in the scene. It could be the red carpet, a pirate ship, or the cover of a magazine with your names across the top. You choose up to 8 looks for your event, and every picture goes home on their phone.</p></div><div class="ai-groups">{groups}</div><div class="ai-looks">{looks}</div><div class="ai-foot"><p>Add the AI pictures to any package for $197, or get 3 hours with everything for $847.</p><div class="hero-buttons"><a class="button" href="#check">Check My Date</a><a class="button button-outline" href="#pricing">See the Prices</a></div></div></div></section>
+<section class="section ai" id="ai" aria-labelledby="ai-title"><div class="wrap"><div class="ai-top"><div><div class="eyebrow">AI pictures</div><h2 id="ai-title">Walk in as yourself.<br>Leave on the cover.</h2></div><p>Guests take a photo and pick a look, and the booth puts them right in the scene. It could be the red carpet, a pirate ship, or the cover of a magazine with your names across the top. You choose up to 8 looks for your event, and every picture goes home on their phone.</p></div><div class="ai-groups">{groups}</div><div class="ai-looks">{looks}</div><div class="ai-foot"><p>Add the AI pictures to any package for $197, or get 3 hours with everything for $847.</p><div class="hero-buttons"><a class="button" href="#check">Check Your Date</a><a class="button button-outline" href="#pricing">See the Prices</a></div></div></div></section>
 <section class="section cream" id="pricing" aria-labelledby="packages-title"><div class="wrap"><div class="center"><div class="eyebrow">Simple pricing</div><h2 id="packages-title">Pick your time.<br>That’s it.</h2><p class="muted">Every package includes the same booth, the same instant sharing, and every image after the event.</p></div><div class="grid three">{pk}</div>{all_in}<p class="note">Want to build your own? Add unlimited on-site prints and a dedicated attendant to any package for $197, the AI pictures and magazine covers for $197, or both. A 50% booking fee reserves your date.</p></div></section>
 <section class="section paper"><div class="wrap"><div class="eyebrow">Made for any party</div><h2>Whatever you’re celebrating,<br>there’s a line for the booth.</h2><div class="occasions">{occ}</div><p class="also">{e(ALSO)}</p></div></section>
 <section class="section"><div class="wrap"><div class="eyebrow">Every booth includes</div><h2>The little things<br>that make it work.</h2><div class="extras">{extras}</div></div></section>
 <section class="section cream"><div class="wrap"><div class="eyebrow">Sample backdrops</div><h2>Set the scene.</h2><p class="muted">A few of the styles available, from glitter and snowflakes to greenery and marble. Ask about matching your theme.</p><div class="backdrops">{bd}</div><details class="more-backdrops"><summary>See {len(BACKDROPS) - 4} more samples</summary><div class="backdrops">{bd_more}</div></details></div></section>
 <section class="section"><div class="wrap"><div class="center"><div class="eyebrow">A few helpful details</div><h2>Before you<br>get in touch.</h2></div><div class="faq">{faqs}</div></div></section>
-<section class="section inquiry-section cream" id="check" aria-labelledby="inquiry-title"><div class="wrap inquiry-grid"><div><div class="eyebrow">Check my date</div><h2 id="inquiry-title">Let’s get your<br>booth booked.</h2><p class="muted">Share your date, the occasion, and how long you’d like the booth. You’ll hear back soon.</p>{steps}</div><div class="form-shell"><h3>Check My Date</h3>
-<iframe src="https://api.profitflo.io/widget/form/{FORM_ID}" style="width:100%;height:1300px;border:none;border-radius:8px;display:block" id="inline-{FORM_ID}" data-layout="{{'id':'INLINE'}}" data-trigger-type="alwaysShow" data-trigger-value="" data-activation-type="alwaysActivated" data-activation-value="" data-deactivation-type="neverDeactivate" data-deactivation-value="" data-form-name="{FORM_NAME}" data-height="1300" data-layout-iframe-id="inline-{FORM_ID}" data-form-id="{FORM_ID}" data-cookie-consent="true" data-cookie-consent-provider="auto" title="{FORM_NAME}"></iframe>
-<script src="https://api.profitflo.io/js/form_embed.js"></script>
-<p class="form-fallback" style="font-size:14px;margin-top:16px">Form not displaying? <a href="{FALLBACK}" style="text-decoration:underline">Open the contact page</a>.</p></div></div></section>
+<section class="section inquiry-section cream" id="check" aria-labelledby="inquiry-title"><div class="wrap inquiry-grid"><div><div class="eyebrow">Check your date</div><h2 id="inquiry-title">Let’s get your<br>booth booked.</h2><p class="muted">Pick a day and see right away whether it looks open. Then tell me the occasion and how long you’d like the booth.</p>{steps}</div><div class="form-shell"><h3>Is your date open?</h3>
+<p class="muted">Pick a day and I’ll look at my calendar right here.</p>
+<div data-sounds-check="booth" data-thanks="/thanks"><p>Email <a href="mailto:joe@soundsdj.ca">joe@soundsdj.ca</a> or call <a href="tel:+12897688677">289-768-8677</a> with your date.</p></div>
+<script src="https://soundshq.ca/assets/date-checker.js" async></script></div></div></section>
 </main><footer class="footer"><div class="wrap"><img class="footer-logo" src="assets/logo-white.png" alt="The Sounds DJ Services &amp; Entertainment"><p>Photo booth rental · Southern Ontario</p><p><a href="tel:+12897688677">289-768-8677</a> · <a href="https://soundsdjevents.com/">soundsdjevents.com</a></p><p>© 2026 The Sounds DJ Services &amp; Entertainment</p></div></footer></div>
 <script defer src="tracking.js"></script></body></html>
 """
 
 
-THANKS_STEPS = [("Check your inbox", "Pricing for 2, 3 and up to 5 hours is already on its way from joe@soundsdj.ca."),
-                ("Your date gets checked", "If it’s already booked, you’ll hear that right away instead of being left waiting."),
-                ("Reply to hold it", "Ready to go? Reply to the pricing email to hold your date and get your agreement. A 50% booking fee locks it in.")]
+THANKS_STEPS = [("I check your date", "I look at it myself. If it’s already booked, you’ll hear that right away instead of being left waiting."),
+                ("Check your inbox", "You’ll hear from joe@soundsdj.ca within 24 hours."),
+                ("Reply to hold it", "Ready to go? Reply to my email to hold your date and get your agreement. A 50% booking fee locks it in.")]
 
 
 def thanks():
@@ -245,7 +242,7 @@ def thanks():
 </style>
 </head><body>
 <div class="landing-page"><header class="nav"><div class="wrap nav-inner"><a href="/"><img class="brand-logo" src="assets/logo-white.png" alt="The Sounds DJ Services &amp; Entertainment"></a></div></header><main>
-<section class="hero thanks-hero"><div class="wrap"><div class="eyebrow">Thank you</div><h1>Got it.<br>Your date is on the list.</h1><p>Your photo booth pricing is already on its way to your inbox.</p></div></section>
+<section class="hero thanks-hero"><div class="wrap"><div class="eyebrow">Thank you</div><h1>Got it.<br>Your date is on the list.</h1><p>I’ll confirm it with you within 24 hours.</p></div></section>
 <section class="section cream"><div class="wrap thanks-grid"><div><div class="eyebrow">What happens next</div><h2>Three quick steps.</h2>{steps}</div>
 <div class="tip"><h3>Can’t find the email?</h3><p>Check your Promotions or Junk folder, and add <strong>joe@soundsdj.ca</strong> to your contacts so nothing gets missed.</p>
 <h3>Party coming up soon?</h3><p>Call or text <a href="tel:+12897688677">289-768-8677</a>. Short notice is worth a quick conversation.</p>
@@ -263,8 +260,8 @@ def thanks():
 (D / "404.html").write_text('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Page not found | The Sounds</title></head><body><h1>That page could not be found.</h1><p><a href="/">Return to the photo booth</a></p></body></html>\n')
 t = (G / "sounds-corporate/tracking.js").read_text()
 t = t.replace("corporate.soundsdjevents.com", HOST).replace("'corporate'", "'photobooth'")
-t = t.replace("['" + HOST + "', 'soundsdjevents.com', 'weddings.soundsdjevents.com']",
-              "['" + HOST + "', 'soundsdjevents.com', 'weddings.soundsdjevents.com', 'corporate.soundsdjevents.com']")
+t = t[:t.index("/* The date checker was sent.")].rstrip() + "\n"   # the booth counts its leads on /thanks instead, below
+t = t.replace("'weddings.soundsdjevents.com', 'soundshq.ca']", "'weddings.soundsdjevents.com', 'corporate.soundsdjevents.com', 'soundshq.ca']")
 t = """/* Analytics + chat for photobooth.soundsdjevents.com. Generated by build.py from the
    corporate page's tracking.js; edit build.py, not this file.
 
@@ -275,18 +272,19 @@ t = """/* Analytics + chat for photobooth.soundsdjevents.com. Generated by build
    Chat       ProfitFlo widget 6a23a991e53da97e71ee22c1 ("Master DJ AI")
 
    Events sent:
-     check_date_click   any click on a Check My Date / See the Prices CTA
+     check_date_click   any click on a Check Your Date / See the Prices CTA
      phone_click        any click-to-call
-     generate_lead      the /thanks page loading, i.e. a real booth form submission
-                        (value 600 = the 3-hour package). Meta gets a browser Lead too;
-                        the booth form has no Conversions API step, so it isn't counted twice.
+     generate_lead      the /thanks page loading, i.e. a date checker sent
+                        (value 600 = the 3-hour package). Meta gets a browser Lead too, with
+                        the same event id as Sounds HQ's server event, so it counts once.
 """ + t[t.index("*/"):]
 t = t.replace("function sdjLoadLater(fn){\n", "function sdjLoadLater(fn){\n  if (/^\\/thanks(\\.html)?\\/?$/.test(location.pathname)) { fn(); return; }\n", 1)
 t += """
-/* The booth form redirects here on success, so this page loading IS the lead. */
+/* The date checker redirects here on success, so this page loading IS the lead. */
 if (/^\\/thanks(\\.html)?\\/?$/.test(location.pathname)) {
+  var sdjLeadId = ''; try { sdjLeadId = sessionStorage.getItem('sdj-lead') || ''; } catch (e) {}
   gtag('event', 'generate_lead', { 'page_name': 'photobooth_thanks', 'currency': 'CAD', 'value': 600 });
-  if (window.fbq) fbq('track', 'Lead', { content_name: 'Photo booth inquiry', currency: 'CAD', value: 600 });
+  if (window.fbq) fbq('track', 'Lead', { content_name: 'Photo booth inquiry', currency: 'CAD', value: 600 }, sdjLeadId ? { eventID: sdjLeadId } : {});
 }
 """
 (D / "tracking.js").write_text(t)
