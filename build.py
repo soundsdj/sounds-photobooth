@@ -29,6 +29,9 @@ css += """
 .landing-page .grid.three .package{padding:30px;position:relative}
 .landing-page .grid.three .price{font-size:42px}
 .landing-page .package.featured{border:2px solid var(--gold);box-shadow:0 18px 40px rgba(60,45,20,.12)}
+.landing-page .all-in{display:grid;grid-template-columns:1fr 1fr;gap:20px 48px;align-items:center;margin-top:26px;padding:36px}.landing-page .all-in ul{margin:0}.landing-page .all-in .badge{width:fit-content}.landing-page .all-in .button{margin-top:22px}
+@media(max-width:760px){.landing-page .all-in{grid-template-columns:1fr;padding:27px}}
+.landing-page .extra:nth-child(5){grid-column:1/-1}
 .landing-page .badge{align-self:flex-start;margin-bottom:16px;background:var(--gold);color:#171713;font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;padding:6px 12px;border-radius:999px}
 .landing-page .how{display:grid;grid-template-columns:1.05fr 1fr;gap:64px;align-items:center}
 .landing-page .how-media{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:end}
@@ -73,6 +76,12 @@ PACKAGES = [
 ]
 INCLUDES = ["Instant sharing by text, email and AirDrop", "Every image after the event", "Custom branding to match your theme"]
 
+# Three hours with every add-on (Joe, 22 and 23 Dec 2026): its own wide card under the three packages.
+ALL_IN = dict(slug="everything", name="3 Hours With Everything", tag="The all-in photo booth", price=847,
+              copy="Three hours with the prints, the attendant and the AI pictures all in one price. Nothing left to add.",
+              desc="Three hours of photo booth with unlimited prints, a dedicated attendant, AI pictures and magazine covers, instant sharing and every image after the event.",
+              includes=INCLUDES + ["Unlimited prints on site", "A dedicated attendant", "AI pictures and magazine covers"])
+
 HOW = [("Step in and strike a pose", "Tap the screen, grab a prop or a friend, and smile. It’s simple enough that nobody needs instructions."),
        ("Photos land on their phone", "Guests send their photos to themselves by text, email or AirDrop before they’ve even left the booth."),
        ("You get every single image", "After the event you receive the full collection, so you have every photo your guests took.")]
@@ -86,7 +95,8 @@ ALSO = "Also great for corporate events, school dances and proms, grad parties, 
 EXTRAS = [("Branded to your event", "Your name, date, logo or theme on every photo, designed to match your colours."),
           ("Easy for every age", "Kids, teens and grandparents all figure it out in seconds."),
           ("Fully digital by default", "No waiting around for prints. Photos are shared the moment they’re taken."),
-          ("Prints when you want them", "Add unlimited on-site prints and a dedicated attendant for $197.")]
+          ("Prints when you want them", "Add unlimited on-site prints and a dedicated attendant for $197."),
+          ("AI pictures, if you want them", "Guests pick a style and see themselves on a magazine cover or in a movie scene. Add it for $197.")]
 
 BACKDROPS = ["Glitter Gold", "Glitter Silver", "Glitter Rose Gold", "Silver Snowflake", "White Art Deco", "Paper Flowers",
              "Floral", "Greenery", "Rustic Wood", "Metal Tread", "Marble White", "Marble Black"]
@@ -96,6 +106,7 @@ FAQS = [("Do I need to book a DJ to get the photo booth?", "No. The photo booth 
         ("Do we get all the photos afterwards?", "Yes. After the event you receive every image taken at the booth."),
         ("Can the photos match our theme?", "Yes. Every booth includes custom branding, so the photos carry your name, date, logo or theme in your colours."),
         ("Can we get printed photos?", "Yes. Add unlimited on-site prints and a dedicated attendant for $197. Otherwise the booth is fully digital."),
+        ("Can the booth make AI pictures?", "Yes. Your guests take a photo, pick a style, and the booth puts them on a magazine cover or into a scene like a red carpet or a pirate ship. It’s $197 on top of your package. Three hours with AI pictures, unlimited prints and an attendant is $847."),
         ("Which package should we pick?", "Most parties choose 3 hours. If guests are arriving over a long evening, or it’s a gala or holiday party, up to 5 hours means nobody misses it."),
         ("How do we book?", "Send your date, the occasion and how long you’d like the booth through the form below. You’ll get a confirmation of availability and an agreement to sign online. A 50% booking fee reserves your date.")]
 
@@ -117,7 +128,7 @@ def page():
         {"@type": "WebPage", "@id": BASE + "#webpage", "url": BASE, "name": TITLE, "description": DESCRIPTION,
          "inLanguage": "en-CA", "isPartOf": {"@id": BASE + "#website"}},
     ]}
-    for k in PACKAGES:
+    for k in PACKAGES + [ALL_IN]:
         ld["@graph"].append({"@type": "Service", "@id": BASE + "#" + k["slug"], "name": "Photo Booth " + k["name"],
                              "serviceType": "Photo booth rental", "provider": {"@id": ORG_ID},
                              "areaServed": {"@type": "Place", "name": "Southern Ontario"}, "description": k["desc"],
@@ -131,6 +142,12 @@ def page():
         + ('<div class="badge">Most popular</div>' if k.get("featured") else "")
         + f'<div class="tag">{e(k["tag"])}</div><h3>{e(k["name"])}</h3><div class="price">{money(k["price"])}</div>'
         f'<p>{e(k["copy"])}</p><ul>{lis}</ul><a class="button" href="#check">Check My Date</a></article>' for k in PACKAGES)
+    a = ALL_IN
+    all_in = (
+        f'<article class="package featured all-in" id="{a["slug"]}"><div><div class="badge">Everything included</div>'
+        f'<div class="tag">{e(a["tag"])}</div><h3>{e(a["name"])}</h3><div class="price">{money(a["price"])}</div>'
+        f'<p>{e(a["copy"])}</p><a class="button" href="#check">Check My Date</a></div>'
+        f'<ul>{"".join(f"<li>{e(i)}</li>" for i in a["includes"])}</ul></article>')
     how = "".join(f'<div class="how-step"><span>{i+1:02d}</span><div><h3>{e(h)}</h3><p>{e(t)}</p></div></div>' for i, (h, t) in enumerate(HOW))
     occ = "".join(f'<article class="occasion"><img src="assets/{img}" alt="{e(h)}" loading="lazy"><div><h3>{e(h)}</h3><p>{e(t)}</p></div></article>'
                   for img, h, t in OCCASIONS)
@@ -160,7 +177,7 @@ def page():
 <div class="landing-page"><header class="nav"><div class="wrap nav-inner"><img class="brand-logo" src="assets/logo-white.png" alt="The Sounds DJ Services &amp; Entertainment"><a class="button" href="#check">Check My Date</a></div></header><main>
 <section class="hero"><video class="hero-image" autoplay muted loop playsinline preload="auto" poster="assets/video/confetti-poster.jpg" aria-hidden="true"><source src="assets/video/confetti.mp4" type="video/mp4" media="(min-width: 761px)"></video><div class="wrap"><div class="eyebrow">Photo booth rental · Southern Ontario</div><h1>Every great party<br>deserves great memories.</h1><p>A digital selfie booth your guests will actually use. Step in, strike a pose, and the photos land on their phones before the night’s even over.</p><div class="hero-buttons"><a class="button" href="#check">Check My Date <span aria-hidden="true">↗</span></a><a class="button button-outline" href="#pricing">See the Prices <span aria-hidden="true">↓</span></a></div><div class="hero-foot"><span>From $397</span><span>Photos by text, email &amp; AirDrop</span><span>Branded to your theme</span></div></div></section>
 <section class="section"><div class="wrap how"><div class="how-media"><video autoplay muted loop playsinline preload="metadata" poster="assets/video/group-props-poster.jpg" aria-label="Four friends posing with signs at the selfie booth"><source src="assets/video/group-props.mp4" type="video/mp4"></video><img src="assets/share-phone.jpg" alt="A guest saving her booth photo to her phone" loading="lazy"></div><div><div class="eyebrow">How it works</div><h2>Easy to use.<br>Instant to share.</h2>{how}</div></div></section>
-<section class="section cream" id="pricing" aria-labelledby="packages-title"><div class="wrap"><div class="center"><div class="eyebrow">Simple, all-digital pricing</div><h2 id="packages-title">Pick your time.<br>That’s it.</h2><p class="muted">Every package includes the same booth, the same instant sharing, and every image after the event.</p></div><div class="grid three">{pk}</div><p class="note">Want printed photos? Add unlimited on-site prints and a dedicated attendant for $197. A 50% booking fee reserves your date.</p></div></section>
+<section class="section cream" id="pricing" aria-labelledby="packages-title"><div class="wrap"><div class="center"><div class="eyebrow">Simple pricing</div><h2 id="packages-title">Pick your time.<br>That’s it.</h2><p class="muted">Every package includes the same booth, the same instant sharing, and every image after the event.</p></div><div class="grid three">{pk}</div>{all_in}<p class="note">Want to build your own? Add unlimited on-site prints and a dedicated attendant to any package for $197, the AI pictures and magazine covers for $197, or both. A 50% booking fee reserves your date.</p></div></section>
 <section class="section paper"><div class="wrap"><div class="eyebrow">Made for any party</div><h2>Whatever you’re celebrating,<br>there’s a line for the booth.</h2><div class="occasions">{occ}</div><p class="also">{e(ALSO)}</p></div></section>
 <section class="section"><div class="wrap"><div class="eyebrow">Every booth includes</div><h2>The little things<br>that make it work.</h2><div class="extras">{extras}</div></div></section>
 <section class="section cream"><div class="wrap"><div class="eyebrow">Sample backdrops</div><h2>Set the scene.</h2><p class="muted">A few of the styles available, from glitter and snowflakes to greenery and marble. Ask about matching your theme.</p><div class="backdrops">{bd}</div><details class="more-backdrops"><summary>See {len(BACKDROPS) - 4} more samples</summary><div class="backdrops">{bd_more}</div></details></div></section>
