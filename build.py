@@ -57,17 +57,17 @@ css += """
 
 TITLE = "Photo Booth Rental for Parties & Events | The Sounds"
 DESCRIPTION = ("Digital selfie booth rental across Southern Ontario for Christmas parties, birthdays, Sweet 16s, "
-               "theme parties and corporate events. From $400 for 2 hours. Photos sent instantly by text, email or AirDrop.")
+               "theme parties and corporate events. From $397 for 2 hours. Photos sent instantly by text, email or AirDrop.")
 HERO_ALT = "Two guests laughing as they tap the screen of the selfie booth"
 
 PACKAGES = [
-    dict(slug="two-hours", name="2 Hours", tag="The digital selfie booth", price=400,
+    dict(slug="two-hours", name="2 Hours", tag="The digital selfie booth", price=397,
          copy="Plenty for a birthday, a stag and doe, or an office party that wraps up early.",
          desc="Two hours of digital selfie booth with instant sharing, every image after the event, and custom branding."),
-    dict(slug="three-hours", name="3 Hours", tag="Extended coverage", price=600, featured=True,
+    dict(slug="three-hours", name="3 Hours", tag="Extended coverage", price=497, featured=True,
          copy="The sweet spot for most parties. Guests come back for round two, then three.",
          desc="Three hours of digital selfie booth with instant sharing, every image after the event, and custom branding."),
-    dict(slug="five-hours", name="Up to 5 Hours", tag="All night memories", price=800,
+    dict(slug="five-hours", name="Up to 5 Hours", tag="All night memories", price=697,
          copy="From the first arrivals to the last song. Made for galas, holiday parties and big nights.",
          desc="Up to five hours of digital selfie booth with instant sharing, every image after the event, and custom branding."),
 ]
@@ -86,7 +86,7 @@ ALSO = "Also great for corporate events, school dances and proms, grad parties, 
 EXTRAS = [("Branded to your event", "Your name, date, logo or theme on every photo, designed to match your colours."),
           ("Easy for every age", "Kids, teens and grandparents all figure it out in seconds."),
           ("Fully digital by default", "No waiting around for prints. Photos are shared the moment they’re taken."),
-          ("Prints when you want them", "Add unlimited on-site prints and a dedicated attendant for $200.")]
+          ("Prints when you want them", "Add unlimited on-site prints and a dedicated attendant for $197.")]
 
 BACKDROPS = ["Glitter Gold", "Glitter Silver", "Glitter Rose Gold", "Silver Snowflake", "White Art Deco", "Paper Flowers",
              "Floral", "Greenery", "Rustic Wood", "Metal Tread", "Marble White", "Marble Black"]
@@ -95,7 +95,7 @@ FAQS = [("Do I need to book a DJ to get the photo booth?", "No. The photo booth 
         ("How do guests get their photos?", "Right at the booth. Guests send their photos to their own phone by text, email or AirDrop, so they can share them that night."),
         ("Do we get all the photos afterwards?", "Yes. After the event you receive every image taken at the booth."),
         ("Can the photos match our theme?", "Yes. Every booth includes custom branding, so the photos carry your name, date, logo or theme in your colours."),
-        ("Can we get printed photos?", "Yes. Add unlimited on-site prints and a dedicated attendant for $200. Otherwise the booth is fully digital."),
+        ("Can we get printed photos?", "Yes. Add unlimited on-site prints and a dedicated attendant for $197. Otherwise the booth is fully digital."),
         ("Which package should we pick?", "Most parties choose 3 hours. If guests are arriving over a long evening, or it’s a gala or holiday party, up to 5 hours means nobody misses it."),
         ("How do we book?", "Send your date, the occasion and how long you’d like the booth through the form below. You’ll get a confirmation of availability and an agreement to sign online. A 50% booking fee reserves your date.")]
 
@@ -158,9 +158,9 @@ def page():
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head><body>
 <div class="landing-page"><header class="nav"><div class="wrap nav-inner"><img class="brand-logo" src="assets/logo-white.png" alt="The Sounds DJ Services &amp; Entertainment"><a class="button" href="#check">Check My Date</a></div></header><main>
-<section class="hero"><video class="hero-image" autoplay muted loop playsinline preload="auto" poster="assets/video/confetti-poster.jpg" aria-hidden="true"><source src="assets/video/confetti.mp4" type="video/mp4" media="(min-width: 761px)"></video><div class="wrap"><div class="eyebrow">Photo booth rental · Southern Ontario</div><h1>Every great party<br>deserves great memories.</h1><p>A digital selfie booth your guests will actually use. Step in, strike a pose, and the photos land on their phones before the night’s even over.</p><div class="hero-buttons"><a class="button" href="#check">Check My Date <span aria-hidden="true">↗</span></a><a class="button button-outline" href="#pricing">See the Prices <span aria-hidden="true">↓</span></a></div><div class="hero-foot"><span>From $400</span><span>Photos by text, email &amp; AirDrop</span><span>Branded to your theme</span></div></div></section>
+<section class="hero"><video class="hero-image" autoplay muted loop playsinline preload="auto" poster="assets/video/confetti-poster.jpg" aria-hidden="true"><source src="assets/video/confetti.mp4" type="video/mp4" media="(min-width: 761px)"></video><div class="wrap"><div class="eyebrow">Photo booth rental · Southern Ontario</div><h1>Every great party<br>deserves great memories.</h1><p>A digital selfie booth your guests will actually use. Step in, strike a pose, and the photos land on their phones before the night’s even over.</p><div class="hero-buttons"><a class="button" href="#check">Check My Date <span aria-hidden="true">↗</span></a><a class="button button-outline" href="#pricing">See the Prices <span aria-hidden="true">↓</span></a></div><div class="hero-foot"><span>From $397</span><span>Photos by text, email &amp; AirDrop</span><span>Branded to your theme</span></div></div></section>
 <section class="section"><div class="wrap how"><div class="how-media"><video autoplay muted loop playsinline preload="metadata" poster="assets/video/group-props-poster.jpg" aria-label="Four friends posing with signs at the selfie booth"><source src="assets/video/group-props.mp4" type="video/mp4"></video><img src="assets/share-phone.jpg" alt="A guest saving her booth photo to her phone" loading="lazy"></div><div><div class="eyebrow">How it works</div><h2>Easy to use.<br>Instant to share.</h2>{how}</div></div></section>
-<section class="section cream" id="pricing" aria-labelledby="packages-title"><div class="wrap"><div class="center"><div class="eyebrow">Simple, all-digital pricing</div><h2 id="packages-title">Pick your time.<br>That’s it.</h2><p class="muted">Every package includes the same booth, the same instant sharing, and every image after the event.</p></div><div class="grid three">{pk}</div><p class="note">Want printed photos? Add unlimited on-site prints and a dedicated attendant for $200. A 50% booking fee reserves your date.</p></div></section>
+<section class="section cream" id="pricing" aria-labelledby="packages-title"><div class="wrap"><div class="center"><div class="eyebrow">Simple, all-digital pricing</div><h2 id="packages-title">Pick your time.<br>That’s it.</h2><p class="muted">Every package includes the same booth, the same instant sharing, and every image after the event.</p></div><div class="grid three">{pk}</div><p class="note">Want printed photos? Add unlimited on-site prints and a dedicated attendant for $197. A 50% booking fee reserves your date.</p></div></section>
 <section class="section paper"><div class="wrap"><div class="eyebrow">Made for any party</div><h2>Whatever you’re celebrating,<br>there’s a line for the booth.</h2><div class="occasions">{occ}</div><p class="also">{e(ALSO)}</p></div></section>
 <section class="section"><div class="wrap"><div class="eyebrow">Every booth includes</div><h2>The little things<br>that make it work.</h2><div class="extras">{extras}</div></div></section>
 <section class="section cream"><div class="wrap"><div class="eyebrow">Sample backdrops</div><h2>Set the scene.</h2><p class="muted">A few of the styles available, from glitter and snowflakes to greenery and marble. Ask about matching your theme.</p><div class="backdrops">{bd}</div><details class="more-backdrops"><summary>See {len(BACKDROPS) - 4} more samples</summary><div class="backdrops">{bd_more}</div></details></div></section>
