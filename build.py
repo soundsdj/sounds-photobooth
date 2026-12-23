@@ -35,7 +35,12 @@ css += """
 .landing-page .ai .eyebrow{color:var(--gold)}
 .landing-page .ai-top{display:grid;grid-template-columns:1.1fr 1fr;gap:24px 64px;align-items:end}
 .landing-page .ai-top h2{margin-bottom:0}.landing-page .ai-top p{margin:0;color:#d8d3c8}
-.landing-page .ai-looks{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:40px}
+.landing-page .ai-groups{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:14px;margin-top:40px}
+.landing-page .ai-groups figure{margin:0;position:relative;border-radius:12px;overflow:hidden;aspect-ratio:4/3;min-height:0}
+.landing-page .ai-groups figure:first-child{grid-row:1/3;aspect-ratio:auto}
+.landing-page .ai-groups img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.landing-page .ai-groups figcaption{position:absolute;left:0;right:0;bottom:0;padding:36px 18px 14px;font-size:15px;font-weight:700;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.7))}
+.landing-page .ai-looks{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:18px}
 .landing-page .ai-looks figure{margin:0;position:relative;border-radius:12px;overflow:hidden}
 .landing-page .ai-looks img{width:100%;aspect-ratio:4/5;height:auto;object-fit:cover;display:block}
 .landing-page .ai-looks figcaption{padding:10px 2px 0;font-size:13px;color:#d8d3c8;text-align:center}
@@ -45,6 +50,7 @@ css += """
 .landing-page .ai-foot .hero-buttons{margin:0;flex-shrink:0}
 @media(max-width:960px){.landing-page .ai-top{grid-template-columns:1fr}.landing-page .ai-foot{flex-direction:column;align-items:flex-start}
 .landing-page .ai-looks{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-right:calc(50% - 50vw);padding-bottom:10px}.landing-page .ai-looks figure{flex:0 0 min(68vw,300px);scroll-snap-align:start}}
+@media(max-width:560px){.landing-page .ai-groups{grid-template-columns:1fr 1fr;grid-template-rows:auto;gap:10px}.landing-page .ai-groups figure:first-child{grid-row:auto;grid-column:1/-1;aspect-ratio:4/3}.landing-page .ai-groups figcaption{font-size:13px;padding:28px 12px 10px}.landing-page .ai-looks figure{flex-basis:56vw}}
 .landing-page .badge{align-self:flex-start;margin-bottom:16px;background:var(--gold);color:#171713;font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;padding:6px 12px;border-radius:999px}
 .landing-page .how{display:grid;grid-template-columns:1.05fr 1fr;gap:64px;align-items:center}
 .landing-page .how-media{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:end}
@@ -111,9 +117,11 @@ EXTRAS = [("Branded to your event", "Your name, date, logo or theme on every pho
           ("Prints when you want them", "Add unlimited on-site prints and a dedicated attendant for $197.")]
 
 # The AI pictures' own section (Joe, 23 Dec 2026). Samples from the booth, shown with Joe's OK.
-AI_LOOKS = [("mag-rock", "Rock magazine cover"), ("redcarpet", "Red carpet"), ("pirate", "Pirate ship"), ("gatsby", "Roaring twenties"),
-            ("western", "Old west"), ("mag-hockey", "Hockey magazine cover"), ("mobrooftop", "Rooftop at midnight"),
-            ("speakeasydrink", "Speakeasy"), ("paparazzi", "Paparazzi"), ("mobboss", "The boss")]
+AI_GROUPS = [("group-redcarpet", "Red carpet", "A family on the red carpet with photographers behind them", 1200),
+             ("group-western", "Wild west", "Two guests dressed for the wild west in a saloon doorway", 800),
+             ("group-pirates", "Pirate cabin", "Two guests as pirates in a ship's cabin", 800)]
+AI_LOOKS = [("mag-rock", "Rock magazine cover"), ("gatsby", "Roaring twenties"), ("mag-hockey", "Hockey magazine cover"),
+            ("mobrooftop", "Rooftop at midnight"), ("speakeasydrink", "Speakeasy")]
 
 BACKDROPS = ["Glitter Gold", "Glitter Silver", "Glitter Rose Gold", "Silver Snowflake", "White Art Deco", "Paper Flowers",
              "Floral", "Greenery", "Rustic Wood", "Metal Tread", "Marble White", "Marble Black"]
@@ -165,6 +173,8 @@ def page():
         f'<div class="tag">{e(a["tag"])}</div><h3>{e(a["name"])}</h3><div class="price">{money(a["price"])}</div>'
         f'<p>{e(a["copy"])}</p><a class="button" href="#check">Check My Date</a></div>'
         f'<ul>{"".join(f"<li>{e(i)}</li>" for i in a["includes"])}</ul></article>')
+    groups = "".join(f'<figure><img src="assets/ai/{f}.jpg" width="{w}" height="{round(w * 896 / 1200)}" alt="AI photo booth picture: {e(alt)}" loading="lazy"><figcaption>{e(n)}</figcaption></figure>'
+                     for f, n, alt, w in AI_GROUPS)
     looks = "".join(f'<figure><img src="assets/ai/{f}.jpg" width="640" height="800" alt="AI photo booth picture: {e(n)}" loading="lazy"><figcaption>{e(n)}</figcaption></figure>'
                     for f, n in AI_LOOKS)
     how = "".join(f'<div class="how-step"><span>{i+1:02d}</span><div><h3>{e(h)}</h3><p>{e(t)}</p></div></div>' for i, (h, t) in enumerate(HOW))
@@ -196,7 +206,7 @@ def page():
 <div class="landing-page"><header class="nav"><div class="wrap nav-inner"><img class="brand-logo" src="assets/logo-white.png" alt="The Sounds DJ Services &amp; Entertainment"><a class="button" href="#check">Check My Date</a></div></header><main>
 <section class="hero"><video class="hero-image" autoplay muted loop playsinline preload="auto" poster="assets/video/confetti-poster.jpg" aria-hidden="true"><source src="assets/video/confetti.mp4" type="video/mp4" media="(min-width: 761px)"></video><div class="wrap"><div class="eyebrow">Photo booth rental · Southern Ontario</div><h1>Every great party<br>deserves great memories.</h1><p>A digital selfie booth your guests will actually use. Step in, strike a pose, and the photos land on their phones before the night’s even over.</p><div class="hero-buttons"><a class="button" href="#check">Check My Date <span aria-hidden="true">↗</span></a><a class="button button-outline" href="#pricing">See the Prices <span aria-hidden="true">↓</span></a></div><div class="hero-foot"><span>From $397</span><span>Photos by text, email &amp; AirDrop</span><span>AI pictures &amp; magazine covers</span></div></div></section>
 <section class="section"><div class="wrap how"><div class="how-media"><video autoplay muted loop playsinline preload="metadata" poster="assets/video/group-props-poster.jpg" aria-label="Four friends posing with signs at the selfie booth"><source src="assets/video/group-props.mp4" type="video/mp4"></video><img src="assets/share-phone.jpg" alt="A guest saving her booth photo to her phone" loading="lazy"></div><div><div class="eyebrow">How it works</div><h2>Easy to use.<br>Instant to share.</h2>{how}</div></div></section>
-<section class="section ai" id="ai" aria-labelledby="ai-title"><div class="wrap"><div class="ai-top"><div><div class="eyebrow">AI pictures</div><h2 id="ai-title">Walk in as yourself.<br>Leave on the cover.</h2></div><p>Guests take a photo and pick a look, and the booth puts them right in the scene. It could be the red carpet, a pirate ship, or the cover of a magazine with your names across the top. You choose up to 8 looks for your event, and every picture goes home on their phone.</p></div><div class="ai-looks">{looks}</div><div class="ai-foot"><p>Add the AI pictures to any package for $197, or get 3 hours with everything for $847.</p><div class="hero-buttons"><a class="button" href="#check">Check My Date</a><a class="button button-outline" href="#pricing">See the Prices</a></div></div></div></section>
+<section class="section ai" id="ai" aria-labelledby="ai-title"><div class="wrap"><div class="ai-top"><div><div class="eyebrow">AI pictures</div><h2 id="ai-title">Walk in as yourself.<br>Leave on the cover.</h2></div><p>Guests take a photo and pick a look, and the booth puts them right in the scene. It could be the red carpet, a pirate ship, or the cover of a magazine with your names across the top. You choose up to 8 looks for your event, and every picture goes home on their phone.</p></div><div class="ai-groups">{groups}</div><div class="ai-looks">{looks}</div><div class="ai-foot"><p>Add the AI pictures to any package for $197, or get 3 hours with everything for $847.</p><div class="hero-buttons"><a class="button" href="#check">Check My Date</a><a class="button button-outline" href="#pricing">See the Prices</a></div></div></div></section>
 <section class="section cream" id="pricing" aria-labelledby="packages-title"><div class="wrap"><div class="center"><div class="eyebrow">Simple pricing</div><h2 id="packages-title">Pick your time.<br>That’s it.</h2><p class="muted">Every package includes the same booth, the same instant sharing, and every image after the event.</p></div><div class="grid three">{pk}</div>{all_in}<p class="note">Want to build your own? Add unlimited on-site prints and a dedicated attendant to any package for $197, the AI pictures and magazine covers for $197, or both. A 50% booking fee reserves your date.</p></div></section>
 <section class="section paper"><div class="wrap"><div class="eyebrow">Made for any party</div><h2>Whatever you’re celebrating,<br>there’s a line for the booth.</h2><div class="occasions">{occ}</div><p class="also">{e(ALSO)}</p></div></section>
 <section class="section"><div class="wrap"><div class="eyebrow">Every booth includes</div><h2>The little things<br>that make it work.</h2><div class="extras">{extras}</div></div></section>
